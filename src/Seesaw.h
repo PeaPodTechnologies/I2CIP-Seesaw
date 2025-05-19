@@ -9,7 +9,7 @@
 // Settings
 // #define I2CIP_SEESAW_ADDRESS 0x49 // Default
 // #define I2CIP_SEESAW_ADDRESS 0x32 // Default
-#define I2CIP_SEESAW_ADDRESS 0x36 // Default
+#define I2CIP_SEESAW_ADDRESS 54 // Default
 #define I2CIP_SEESAW_DELAY 1000 // Micros
 
 /** Module Base Addreses
