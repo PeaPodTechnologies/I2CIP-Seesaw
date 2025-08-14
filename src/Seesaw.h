@@ -248,8 +248,8 @@ extern struct i2cip_rotaryencoder_s {
 typedef struct i2cip_rotaryencoder_s i2cip_rotaryencoder_t;
 
 class RotaryEncoder : public Seesaw, public InputInterface<i2cip_rotaryencoder_t, void*> {
-  I2CIP_INPUT_USE_TOSTRING(i2cip_rotaryencoder_t, "\"button\":%d,\"encoder\":%d");
-  I2CIP_INPUT_ADD_PRINTCACHE(i2cip_rotaryencoder_t, "Button: %d, Encoder: %d");
+  // I2CIP_INPUT_USE_TOSTRING(i2cip_rotaryencoder_t, "\"button\":%d,\"encoder\":%d");
+  // I2CIP_INPUT_ADD_PRINTCACHE(i2cip_rotaryencoder_t, "Button: %d, Encoder: %d");
   I2CIP_INPUT_USE_RESET(i2cip_rotaryencoder_t, void*, void* const);
   public:
     // RotaryEncoder(uint8_t encoder, const i2cip_fqa_t& fqa, const i2cip_id_t& id) : Seesaw<i2cip_rotaryencoder_t, void*, void*, void*>(fqa, id), encoder(encoder) { removeOutput(); }
@@ -257,11 +257,21 @@ class RotaryEncoder : public Seesaw, public InputInterface<i2cip_rotaryencoder_t
     // RotaryEncoder(const i2cip_fqa_t& fqa, const i2cip_id_t& id) : RotaryEncoder((uint8_t)0, fqa, id) { }
 
     static Device* factory(i2cip_fqa_t fqa) { return (Device*)(new RotaryEncoder(fqa)); }
+    static void parseJSONArgs(I2CIP::i2cip_args_io_t& argsDest, JsonVariant argsA, JsonVariant argsS, JsonVariant argsB) { } // Takes no args
+    static void deleteArgs(I2CIP::i2cip_args_io_t& args) { } // No args to delete
 
     i2cip_errorlevel_t get(i2cip_rotaryencoder_t& value, void* const& args) override;
 
     i2cip_errorlevel_t begin(bool setbus = true) override; // virtual Device::begin
     static i2cip_errorlevel_t _begin(const i2cip_fqa_t& fqa, bool setbus);
+
+
+  private:
+    char print_buffer[I2CIP_INPUT_PRINTBUFFER_SIZE];
+    char cache_buffer[I2CIP_INPUT_CACHEBUFFER_SIZE];
+  public:
+    const char* cacheToString(void) override;
+    const char* printCache(void) override;
 };
 
 #endif

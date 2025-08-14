@@ -9,6 +9,20 @@ struct i2cip_rotaryencoder_s _i2cip_rotaryencoder_default = { .button = PIN_UNDE
 I2CIP_DEVICE_INIT_STATIC_ID(Seesaw, I2CIP_SEESAW_ID);
 I2CIP_INPUT_INIT_RESET(RotaryEncoder, i2cip_rotaryencoder_t, _i2cip_rotaryencoder_default, void*, nullptr);
 
+const char* RotaryEncoder::cacheToString(void) {
+  memset(this->cache_buffer, 0, I2CIP_INPUT_CACHEBUFFER_SIZE);
+  i2cip_rotaryencoder_t value = this->getCache();
+  snprintf(this->cache_buffer, I2CIP_INPUT_CACHEBUFFER_SIZE, "{\"button\": %d, \"encoder\": %d}", value.button, value.encoder);
+  return this->cache_buffer;
+}
+
+const char* RotaryEncoder::printCache(void) {
+  memset(this->print_buffer, 0, I2CIP_INPUT_PRINTBUFFER_SIZE);
+  i2cip_rotaryencoder_t value = this->getCache();
+  snprintf(this->print_buffer, I2CIP_INPUT_PRINTBUFFER_SIZE, "Button: %d, Encoder: %d", value.button, value.encoder);
+  return this->print_buffer;
+}
+
 i2cip_errorlevel_t Seesaw::getEncoderPosition(const i2cip_fqa_t& fqa, int32_t& dest, uint8_t encoder, bool setbus, bool resetbus)
 {
   // this->read(SEESAW_ENCODER_BASE, SEESAW_ENCODER_POSITION + encoder, buf, 4);
